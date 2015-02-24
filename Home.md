@@ -380,4 +380,5 @@ I'll be going with 3.19 using github:
 
 We'll get back to QEMU later on, for now let's be happy that it works :)
 
-(Continued in guide2.md)
+## Sound
+Our guest systems are also going to need sound,
