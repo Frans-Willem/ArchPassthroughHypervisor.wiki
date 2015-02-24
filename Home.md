@@ -389,4 +389,4 @@ We'll get back to QEMU later on, for now let's be happy that it works :)
 * Edit ```/usr/share/alsa/alsa.conf``` and change ```defaults.ctl.card``` and ```defaults.pcm.card``` to the card you'd like to use as default (0 is the first, 1 second, etc). I set them to 1.
 * Restart ```shutdown -r now```
 * Open Chromium, and start youtube to play your favourite 90's hit.
-* Open alsamixer in a console, and play with the settings until you have sound.
+* Open ```alsamixer``` in a console, and play with the settings until you have sound.
