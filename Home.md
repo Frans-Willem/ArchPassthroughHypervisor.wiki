@@ -307,9 +307,9 @@ We should make sure that no drivers are loaded for the devices we'd like to pass
   WantedBy=multi-user.target
   ```
 * Create a config file for the systemd service in  ```/etc/vfio-pci.cfg```:
-   ```
-   DEVICES="0000:01:00.0 0000:02:00.0"
-   ```
+  ```
+  DEVICES="0000:01:00.0 0000:02:00.0"
+  ```
 * Start and enable the service:
   ```
   systemctl enable vfio-bind.service
@@ -390,6 +390,15 @@ We'll get back to QEMU later on, for now let's be happy that it works :)
 * Restart ```shutdown -r now```
 * Open Chromium, and start youtube to play your favourite 90's hit.
 * Open ```alsamixer``` in a console, and play with the settings until you have sound.
+
+
+## LibVirt
+* Libvirt itself, virt-manager, bridge-utils (for network bridging)
+  ```
+  yaourt -S libvirt-git
+  yaourt -S virt-manager-git
+  pacman -S bridge-utils
+  ```
 
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
