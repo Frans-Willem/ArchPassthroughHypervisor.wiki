@@ -381,8 +381,12 @@ I'll be going with 3.19 using github:
 We'll get back to QEMU later on, for now let's be happy that it works :)
 
 ## Sound
-pacman -S also-utils
-/usr/share/alsa/alsa.conf
-edit 
-  defaults.ctl.card 1
-  defaults.pcm.card 1
+* Install alsa-utils, so we have alsa utilities
+  ```
+  pacman -S also-utils
+  ```
+* Open ```alsamixer``` and hit F6 to find out which soundcards you have. (I had two, primary one for HDMI, secondary for actual sound)
+* Edit ```/usr/share/alsa/alsa.conf``` and change ```defaults.ctl.card``` and ```defaults.pcm.card``` to the card you'd like to use as default (0 is the first, 1 second, etc). I set them to 1.
+* Restart ```shutdown -r now```
+* Open Chromium, and start youtube to play your favourite 90's hit.
+* Open alsamixer in a console, and play with the settings until you have sound.
