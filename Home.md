@@ -422,8 +422,11 @@ netctl: https://wiki.archlinux.org/index.php/Bridge_with_netctl
   ```
 * Open System Tools -> Virtual Machine Manager -> 
 
+## Bridges
+See ArchLinux guide, use netctl, disable ifplugd stuff.
 
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
+* virsh XML file
 ## TODO
 libvirt, virt-manager, virtsh
