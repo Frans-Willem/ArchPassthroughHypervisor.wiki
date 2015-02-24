@@ -392,4 +392,7 @@ We'll get back to QEMU later on, for now let's be happy that it works :)
 * Open ```alsamixer``` in a console, and play with the settings until you have sound.
 
 ## Random
-yaourt -S ovmf-svn
+* Don't bother with OVMF, won't work unless you have a decent video card.
+## TODO
+libvirt, virt-manager, virtsh
+
