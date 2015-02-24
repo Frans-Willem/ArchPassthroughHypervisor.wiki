@@ -399,6 +399,8 @@ We'll get back to QEMU later on, for now let's be happy that it works :)
   yaourt -S virt-manager-git
   pacman -S bridge-utils
   ```
+* Enable libvirtd.service
+
 
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
