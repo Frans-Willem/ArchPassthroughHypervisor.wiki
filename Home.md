@@ -391,19 +391,39 @@ We'll get back to QEMU later on, for now let's be happy that it works :)
 * Open Chromium, and start youtube to play your favourite 90's hit.
 * Open ```alsamixer``` in a console, and play with the settings until you have sound.
 
-
+## Ethernet bridge
+Info: https://wiki.archlinux.org/index.php/Network_bridge
+netctl: https://wiki.archlinux.org/index.php/Bridge_with_netctl
+* Disable DHCP on old enp0s25 interface:
+  ```
+  systemctl stop dhcpcd@enp0s25.service
+  systemctl stop netctl-ifplugd@enp0s25.service
+  systemctl disable dhcpcd@enp0s25.service
+  systemctl disable netctl-ifplugd@enp0s25.service
+  ```
+* Create bridge
+  ```
+  ip link add name br0 type bridge
+  ip link set dev enp0s25 promisc on
+  ip link set dev enp0s25 up
+  ip link set dev enp0s25 master br0
+  ip link set dev br0 up
+  ```
 ## LibVirt
-* Libvirt itself, virt-manager, bridge-utils (for network bridging)
+* Libvirt itself and virt-manager
   ```
   yaourt -S libvirt-git
   yaourt -S virt-manager-git
-  pacman -S bridge-utils
   ```
 * Enable libvirtd.service
+  ```
+  systemctl enable libvirtd.service
+  systemctl start libvirtd.service
+  ```
+* Open System Tools -> Virtual Machine Manager -> 
 
 
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
 ## TODO
 libvirt, virt-manager, virtsh
-
