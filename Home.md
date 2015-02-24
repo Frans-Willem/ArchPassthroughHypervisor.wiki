@@ -381,4 +381,8 @@ I'll be going with 3.19 using github:
 We'll get back to QEMU later on, for now let's be happy that it works :)
 
 ## Sound
-Our guest systems are also going to need sound,
+pacman -S also-utils
+/usr/share/alsa/alsa.conf
+edit 
+  defaults.ctl.card 1
+  defaults.pcm.card 1
