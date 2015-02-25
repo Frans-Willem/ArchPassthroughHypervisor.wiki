@@ -430,3 +430,8 @@ See ArchLinux guide, use netctl, disable ifplugd stuff.
 * virsh XML file
 ## TODO
 libvirt, virt-manager, virtsh
+
+libvirt examples:
+https://bbs.archlinux.org/viewtopic.php?pid=1505140#p1505140 (best, with links)
+http://wklej.org/id/1643004/
+https://bbs.archlinux.org/viewtopic.php?pid=1505061#p1505061
