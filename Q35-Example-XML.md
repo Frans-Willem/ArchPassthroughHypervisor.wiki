@@ -1,5 +1,5 @@
 # Example XML using wrapper script.
-Uses the (Wrapper script)[Wrapper-script]
+Uses the [Wrapper script](Wrapper-script)
 ```xml
 <domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
   <name>q35-test</name>
