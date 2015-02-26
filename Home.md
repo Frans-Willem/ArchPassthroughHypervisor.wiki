@@ -351,6 +351,7 @@ You can either manually compile your kernel, or install one of the following:
 * 3.19 on github: https://github.com/zman0900/linux-vfio-aur
 
 I'll be going with 3.19 using github:
+
 * Get the PKGBUILD stuff:
   ```
   git clone https://github.com/zman0900/linux-vfio-aur.git
