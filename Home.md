@@ -402,13 +402,18 @@ netctl: https://wiki.archlinux.org/index.php/Bridge_with_netctl
   systemctl disable dhcpcd@enp0s25.service
   systemctl disable netctl-ifplugd@enp0s25.service
   ```
-* Create bridge
+* Create file ```/etc/netctl/bridge``` with contents
   ```
-  ip link add name br0 type bridge
-  ip link set dev enp0s25 promisc on
-  ip link set dev enp0s25 up
-  ip link set dev enp0s25 master br0
-  ip link set dev br0 up
+  Description="Primary bridge"
+  Interface=br0
+  Connection=bridge
+  BindsToInterfaces=(enp0s25)
+  IP=dhcp
+  ```
+* Enable and start bridge:
+  ```
+  netctl enable bridge
+  netctl start bridge
   ```
 
 ## LibVirt
