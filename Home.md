@@ -422,13 +422,16 @@ netctl: https://wiki.archlinux.org/index.php/Bridge_with_netctl
   yaourt -S libvirt-git
   yaourt -S virt-manager-git
   ```
-* TODO: Config
+* Open ```/etc/libvirt/libvirt.conf``` and uncomment the following line:
+  ```
+  uri_default = "qemu:///system"
+  ```
 * Enable libvirtd.service
   ```
   systemctl enable libvirtd.service
   systemctl start libvirtd.service
   ```
-* Open System Tools -> Virtual Machine Manager
+* Create the wrapper script: <Wrapper_script>
 
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
