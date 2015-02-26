@@ -435,3 +435,7 @@ libvirt examples:
 https://bbs.archlinux.org/viewtopic.php?pid=1505140#p1505140 (best, with links)
 http://wklej.org/id/1643004/
 https://bbs.archlinux.org/viewtopic.php?pid=1505061#p1505061
+
+Creating a QEMU wrapper script:
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Technical_Notes/virt.html
+ignore selinux stuff, ensure it's in same dir as qemu. Not sure why.
