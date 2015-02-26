@@ -439,3 +439,19 @@ https://bbs.archlinux.org/viewtopic.php?pid=1505061#p1505061
 Creating a QEMU wrapper script:
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Technical_Notes/virt.html
 ignore selinux stuff, ensure it's in same dir as qemu. Not sure why.
+
+## Wrapper script
+Will replace
+```
+-device vfio-pci,host=XX:XX.X,id=hostdev0,bus=pci.X,addr=0xXX
+```
+with
+```
+-device ioh3420,bus=pcie.0,addr=1c.0,multifunction=on,port=1,chassis=1,id=root.1
+-device vfio-pci,host=XX:XX.X,id=hostdev0,bus=root.1,addr=00.0,multifunction=on,x-vga=on
+```
+Script:
+```
+#!/bin/sh
+exec /usr/sbin/qemu-system-x86_64 `echo "$@" | sed -r 's| -device vfio-pci,host=([0-9a-fA-F:\.]+),id=hostdev0,bus=pci.([0-9]+),addr=0x([0-9a-fA-F]+)| -device ioh3420,bus=pcie.0,addr=1c.0,multifunction=on,port=1,chassis=1,id=root.1 -device vfio-pci,host=\1,id=hostdev0,bus=root.1,addr=00.0,multifunction=on,x-vga=on|'`
+```
