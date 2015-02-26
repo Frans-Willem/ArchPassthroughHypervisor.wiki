@@ -6,7 +6,6 @@ Usually people just add whatever they need in extra qemu command line args, but 
 
 I instead add the host device as normal, so libvirt will do the permissions stuff, and then coax the command line to what I need with a wrapper script.
 
-### /usr/sbin/qemu-system-x86_64-vga
 Save as ```/usr/sbin/qemu-system-x86_64-vga``` and chmod 755:
 ```bash
 #!/bin/sh
