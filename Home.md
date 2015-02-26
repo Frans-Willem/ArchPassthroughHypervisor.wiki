@@ -431,7 +431,7 @@ netctl: https://wiki.archlinux.org/index.php/Bridge_with_netctl
   systemctl enable libvirtd.service
   systemctl start libvirtd.service
   ```
-* Create the [wrapper script](Wrapper script)
+* Create the [wrapper script](Wrapper-script)
 
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
