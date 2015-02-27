@@ -440,6 +440,11 @@ To pass SCSI/SATA disks through including all non-IO stuff (S.M.A.R.T., disk nam
 echo sg > /etc/modules-load.d/scsi-generic.conf
 ```
 
+Furthermore the lsscsi tool is useful:
+```
+pacman -S lsscsi
+```
+
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
 * virsh XML file
