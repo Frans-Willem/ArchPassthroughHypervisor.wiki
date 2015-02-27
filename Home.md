@@ -433,6 +433,13 @@ netctl: https://wiki.archlinux.org/index.php/Bridge_with_netctl
   ```
 * Create the [wrapper script](Wrapper-script)
 
+## SCSI/SATA Passthrough
+
+To pass SCSI/SATA disks through including all non-IO stuff (S.M.A.R.T., disk name, etc), we need to ensure the ```sg``` module is loaded. This is easiest by creating a file named ```/etc/modules-load.d/scsi-generic.conf```:
+```
+echo sg > /etc/modules-load.d/scsi-generic.conf
+```
+
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
 * virsh XML file
