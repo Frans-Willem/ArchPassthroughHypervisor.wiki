@@ -4,14 +4,19 @@ Uses the [Wrapper script](Wrapper-script)
 <domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
   <name>q35-test</name>
   <uuid>11dbdcdd-4c3b-482b-8903-9bdb8c0a2774</uuid>
-  <memory unit='KiB'>2097152</memory>
-  <currentMemory unit='KiB'>2097152</currentMemory>
+  <memory unit='MiB'>8192</memory>
+  <currentMemory unit='MiB'>8192</currentMemory>
   <vcpu placement='static' cpuset='0-1'>2</vcpu>
   <os>
     <type arch='x86_64' machine='q35'>hvm</type>
     <!-- Feel free to remove this after initial boot -->
     <bootmenu enable='yes'/>
   </os>
+  <features>
+    <kvm>
+      <hidden state='on'/>
+    </kvm>
+  </features>
   <clock offset='utc'/>
   <on_poweroff>destroy</on_poweroff>
   <on_reboot>restart</on_reboot>
@@ -35,7 +40,7 @@ Uses the [Wrapper script](Wrapper-script)
       <model type='virtio'/>
     </interface>
 <!-- Sound -->
-    <sound model='ac97' />
+    <sound model='ich6' />
 <!-- Disks -->
     <disk type='file' device='cdrom'>
       <driver name='qemu' type='raw'/>
@@ -45,13 +50,13 @@ Uses the [Wrapper script](Wrapper-script)
       <!-- make sure each drive has it's own target, not unit number, else it won't be bootable! -->
       <address type='drive' controller='0' bus='0' target='0' unit='0'/>
     </disk>
-    <disk type='block' device='disk'>
+<!--    <disk type='block' device='disk'>
       <driver name='qemu' type='raw' cache='none' io='native'/>
       <source dev='/dev/sdb'/>
       <target dev='sdb' bus='scsi'/>
-      <!-- make sure each drive has it's own target, not unit number, else it won't be bootable! -->
       <address type='drive' controller='0' bus='0' target='1' unit='0'/>
     </disk>
+-->
 <!-- virtio drivers as old IDE style, so windows install can access them -->
     <disk type='file' device='cdrom'>
       <driver name='qemu' type='raw' cache='none'/>
@@ -82,7 +87,14 @@ Uses the [Wrapper script](Wrapper-script)
         <product id='0xc315'/>
       </source>
     </hostdev>
-  
+<!-- SCSI/SATA passthrough, use lsscsi (pacman -S lsscsi), first number in scsi_hostX, rest in source/address bus, target, unit -->
+  <hostdev mode='subsystem' type='scsi' managed='no'>
+    <source>
+      <adapter name='scsi_host1'/>
+      <address bus='0' target='0' unit='0'/>
+    </source>
+    <address type='drive' controller='0' bus='0' target='1' unit='0'/>
+  </hostdev>
 <!-- Only for troubleshooting! -->
 <!--
     <video>
