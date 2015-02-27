@@ -448,6 +448,7 @@ pacman -S lsscsi
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
 * virsh XML file
+* /etc/libvirt/qemu.conf ```nographics_allow_host_audio = 1```
 
 ## TODO
 libvirt, virt-manager, virtsh
