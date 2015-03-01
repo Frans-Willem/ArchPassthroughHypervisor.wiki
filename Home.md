@@ -507,6 +507,7 @@ I was unable to get ALSA audio working without stuttering and the host taking up
   ```
   shutdown -r now
   ```
+
 ## Allow sound for nographics or VNC
 Open ```/etc/libvirt/qemu.conf``` and find the line ```# vnc_allow_host_audio = 0```, replace it with:
 ```
@@ -514,6 +515,10 @@ vnc_allow_host_audio = 1
 nographics_allow_host_audio = 1
 ```
 Restart libvirtd: ```systemctl restart libvirtd```
+
+## Start your first virtual machine.
+
+Find an XML, and run ```virsh create ...``` as root, or virsh define to keep it available. Optionally install the wrapper script.
 
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
