@@ -445,6 +445,64 @@ Furthermore the lsscsi tool is useful:
 pacman -S lsscsi
 ```
 
+## Audio
+I was unable to get ALSA audio working without stuttering and the host taking up 100% CPU, so instead I opted to go the PulseAudio route:
+* Install pulseaudio:
+  ```
+  pacman -S pulseaudio paprefs pavucontrol
+  ```
+* Set pulse to system-wide, edit ```/etc/pulse/daemon.conf``` and uncomment and set to yes:
+  ```
+  system-instance = yes
+  ```
+* Create a pulse user:
+  ```
+  useradd -d /var/run/pulse -U -r -G audio pulse
+  ```
+* Create a pulse access group:
+  ```
+  groupadd pulse-access
+  ```
+* Add root (for the virtual machines) and your own user to the pulse-access group:
+  ```
+  usermod -aG pulse-access root
+  usermod -aG pulse-access archie
+  ```
+* Create a d-bus file at ```/etc/dbus-1/system.d/pulseaudio.conf```:
+  ```
+  <!DOCTYPE busconfig PUBLIC
+   "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+   "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+  <busconfig>
+          <policy user="pulse">
+              <allow own="org.pulseaudio.Server"/>
+              <allow send_destination="org.pulseaudio.Server"/>
+              <allow receive_sender="org.pulseaudio.Server"/>
+          </policy>
+  </busconfig>
+  ```
+* Create a pulse service in ```/etc/systemd/system/pulseaudio.service```:
+  ```
+  # systemd service spec for pulseaudio running in system mode -- not recommended though!
+  # on arch, put it under /etc/systemd/system/pulseaudio.service
+  # start with: systemctl start pulseaudio.service
+  # enable on boot: systemctl enable pulseaudio.service 
+  [Unit]
+  Description=Pulseaudio sound server
+  After=avahi-daemon.service network.target
+ 
+  [Service]
+  ExecStart=/usr/bin/pulseaudio --system --disallow-exit --disallow-module-loading
+  ExecReload=/bin/kill -HUP $MAINPID
+ 
+  [Install]
+  WantedBy=multi-user.target
+  ```
+* Enable the service:
+  ```
+  systemctl enable pulseaudio
+  systemctl start pulseaudio
+  ```
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
 * virsh XML file
