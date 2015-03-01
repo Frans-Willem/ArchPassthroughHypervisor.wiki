@@ -503,6 +503,10 @@ I was unable to get ALSA audio working without stuttering and the host taking up
   systemctl enable pulseaudio
   systemctl start pulseaudio
   ```
+* Restart:
+  ```
+  shutdown -r now
+  ```
 ## Random
 * Don't bother with OVMF, won't work unless you have a decent video card.
 * virsh XML file
