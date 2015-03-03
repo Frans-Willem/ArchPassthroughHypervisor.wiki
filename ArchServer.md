@@ -233,16 +233,6 @@ makepkg -si
   systemctl start sshd
   ```
 
-## QEMU & Drivers
-First install QEMU, you can either use the version in the ArchLinux repository:
-```
-pacman -S qemu
-```
-Or you can get the absolute latest version from AUR: (this is what I did).
-```
-yaourt -Q qemu-git
-```
-
 ## Sound
 * Install alsa-utils, so we have alsa utilities
   ```
@@ -254,31 +244,15 @@ yaourt -Q qemu-git
 * Open Chromium, and start youtube to play your favourite 90's hit.
 * Open ```alsamixer``` in a console, and play with the settings until you have sound.
 
-## Ethernet bridge
-Info: https://wiki.archlinux.org/index.php/Network_bridge
-netctl: https://wiki.archlinux.org/index.php/Bridge_with_netctl
-* Disable DHCP on old enp0s25 interface:
-  ```
-  systemctl stop dhcpcd@enp0s25.service
-  systemctl stop netctl-ifplugd@enp0s25.service
-  systemctl disable dhcpcd@enp0s25.service
-  systemctl disable netctl-ifplugd@enp0s25.service
-  ```
-* Create file ```/etc/netctl/bridge``` with contents
-  ```
-  Description="Primary bridge"
-  Interface=br0
-  Connection=bridge
-  BindsToInterfaces=(enp0s25)
-  IP=dhcp
-  ```
-* Enable and start bridge:
-  ```
-  netctl enable bridge
-  netctl start bridge
-  ```
-
 ## LibVirt
+First install QEMU, you can either use the version in the ArchLinux repository:
+```
+pacman -S qemu
+```
+Or you can get the absolute latest version from AUR: (this is what I did).
+```
+yaourt -Q qemu-git
+```
 * Libvirt itself and virt-manager
   ```
   yaourt -S libvirt-git
