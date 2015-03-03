@@ -242,28 +242,10 @@ systemctl enable x2goserver
 systemctl start x2goserver
 ```
 
-## Sound
-* Install alsa-utils, so we have alsa utilities
-  ```
-  pacman -S alsa-utils
-  ```
-* Open ```alsamixer``` and hit F6 to find out which soundcards you have. (I had two, primary one for HDMI, secondary for actual sound)
-* Edit ```/usr/share/alsa/alsa.conf``` and change ```defaults.ctl.card``` and ```defaults.pcm.card``` to the card you'd like to use as default (0 is the first, 1 second, etc). I set them to 1.
-* Restart ```shutdown -r now```
-* Open Chromium, and start youtube to play your favourite 90's hit.
-* Open ```alsamixer``` in a console, and play with the settings until you have sound.
-
 ## LibVirt
-First install QEMU, you can either use the version in the ArchLinux repository:
-```
-pacman -S qemu
-```
-Or you can get the absolute latest version from AUR: (this is what I did).
-```
-yaourt -Q qemu-git
-```
-* Libvirt itself and virt-manager
+* Qemu, Libvirt itself and virt-manager
   ```
+  yaourt -S qemu-git
   yaourt -S libvirt-git
   yaourt -S virt-manager-git
   ```
@@ -276,19 +258,16 @@ yaourt -Q qemu-git
   systemctl enable libvirtd.service
   systemctl start libvirtd.service
   ```
-* Create the [wrapper script](Wrapper-script)
-
-## SCSI/SATA Passthrough
-
-To pass SCSI/SATA disks through including all non-IO stuff (S.M.A.R.T., disk name, etc), we need to ensure the ```sg``` module is loaded. This is easiest by creating a file named ```/etc/modules-load.d/scsi-generic.conf```:
-```
-echo sg > /etc/modules-load.d/scsi-generic.conf
-```
-
-Furthermore the lsscsi tool is useful:
-```
-pacman -S lsscsi
-```
+## Sound
+* Install alsa-utils, so we have alsa utilities
+  ```
+  pacman -S alsa-utils
+  ```
+* Open ```alsamixer``` and hit F6 to find out which soundcards you have. (I had two, primary one for HDMI, secondary for actual sound)
+* Edit ```/usr/share/alsa/alsa.conf``` and change ```defaults.ctl.card``` and ```defaults.pcm.card``` to the card you'd like to use as default (0 is the first, 1 second, etc). I set them to 1.
+* Restart ```shutdown -r now```
+* Open Chromium, and start youtube to play your favourite 90's hit.
+* Open ```alsamixer``` in a console, and play with the settings until you have sound.
 
 ## Audio
 I was unable to get ALSA audio working without stuttering and the host taking up 100% CPU, so instead I opted to go the PulseAudio route:
