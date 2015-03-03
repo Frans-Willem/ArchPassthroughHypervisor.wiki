@@ -221,6 +221,18 @@ cd ../yaourt
 makepkg -si
 ```
 
+## SSH Server
+* Install OpenSSH
+  ```
+  pacman -S openssh
+  ```
+* Edit ```/etc/ssh/sshd_config```, and uncomment ```PermitRootLogin``` and set it to ```no```
+* Enable and start sshd service:
+  ```
+  systemctl enable sshd
+  systemctl start sshd
+  ```
+
 ## QEMU & Drivers
 First install QEMU, you can either use the version in the ArchLinux repository:
 ```
