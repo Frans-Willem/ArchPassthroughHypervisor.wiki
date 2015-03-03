@@ -339,28 +339,3 @@ vnc_allow_host_audio = 1
 nographics_allow_host_audio = 1
 ```
 Restart libvirtd: ```systemctl restart libvirtd```
-
-## Start your first virtual machine.
-
-Find an XML, and run ```virsh create ...``` as root, or virsh define to keep it available. Optionally install the wrapper script.
-
-## Random
-* Don't bother with OVMF, won't work unless you have a decent video card.
-* virsh XML file
-* /etc/libvirt/qemu.conf ```nographics_allow_host_audio = 1```
-
-## TODO
-libvirt, virt-manager, virtsh
-
-libvirt examples:
-https://bbs.archlinux.org/viewtopic.php?pid=1505140#p1505140 (best, with links)
-http://wklej.org/id/1643004/
-https://bbs.archlinux.org/viewtopic.php?pid=1505061#p1505061
-
-Creating a QEMU wrapper script:
-https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Technical_Notes/virt.html
-ignore selinux stuff, ensure it's in same dir as qemu. Not sure why.
-
-My XML and wrapper script:
-
-<Q35-base-and-wrapper-script>
