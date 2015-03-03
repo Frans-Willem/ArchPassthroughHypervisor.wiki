@@ -233,6 +233,13 @@ makepkg -si
   systemctl start sshd
   ```
 
+## Remote Desktop
+* Install xrdp-git:
+  ```
+  yaourt -S xrdp-git
+  ```
+* Edit ```/etc/pam.d/xrdp-sesman``` and replace it's contents with (this)[https://github.com/neutrinolabs/xrdp/blob/devel/instfiles/pam.d/xrdp-sesman.other]
+
 ## Sound
 * Install alsa-utils, so we have alsa utilities
   ```
