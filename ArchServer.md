@@ -233,17 +233,14 @@ makepkg -si
   systemctl start sshd
   ```
 
-## Remote Desktop
-* Install xrdp-git:
-  ```
-  yaourt -S xrdp-git x11rdp-git
-  ```
-* Edit ```/etc/pam.d/xrdp-sesman``` and replace it's contents with [this](https://github.com/neutrinolabs/xrdp/blob/devel/instfiles/pam.d/xrdp-sesman.other).
-* Start XRDP and enable it:
-  ```
-  systemctl enable xrdp
-  systemctl start xrdp
-  ```
+## X2Go server
+```
+yaourt -S x2goserver
+pacman -S perl-file-which
+x2godbadmin --createdb
+systemctl enable x2goserver
+systemctl start x2goserver
+```
 
 ## Sound
 * Install alsa-utils, so we have alsa utilities
